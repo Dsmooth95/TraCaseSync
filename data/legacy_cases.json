@@ -1,0 +1,482 @@
+[
+    {
+        "caseNumber":  "LGX-10001",
+        "clientName":  "Avery Testwell",
+        "debtAmount":  "2500",
+        "statusCode":  "OPEN",
+        "agentCode":  "AG-01",
+        "lastModified":  "2025-01-01T09:30:00Z"
+    },
+    {
+        "caseNumber":  "LGX-10002",
+        "clientName":  "Blair Sampleton",
+        "debtAmount":  "2875",
+        "statusCode":  "PEND",
+        "agentCode":  "AG-02",
+        "lastModified":  "2025-02-02T09:30:00Z"
+    },
+    {
+        "caseNumber":  "LGX-10003",
+        "clientName":  "Casey Mockford",
+        "debtAmount":  "3250",
+        "statusCode":  "ASGN",
+        "agentCode":  "AG-03",
+        "lastModified":  "2025-03-03T09:30:00Z"
+    },
+    {
+        "caseNumber":  "LGX-10004",
+        "clientName":  "Devon Fakeman",
+        "debtAmount":  "3625",
+        "statusCode":  "CLSD",
+        "agentCode":  "AG-04",
+        "lastModified":  "2025-04-04T09:30:00Z"
+    },
+    {
+        "caseNumber":  "LGX-10005",
+        "clientName":  "Emery Demoson",
+        "debtAmount":  "4000",
+        "statusCode":  "OPEN",
+        "agentCode":  "AG-05",
+        "lastModified":  "2025-05-05T09:30:00Z"
+    },
+    {
+        "caseNumber":  "LGX-10006",
+        "clientName":  "Finley Testwell",
+        "debtAmount":  "4375",
+        "statusCode":  "PEND",
+        "agentCode":  "AG-06",
+        "lastModified":  "2025-06-06T09:30:00Z"
+    },
+    {
+        "caseNumber":  "LGX-10007",
+        "clientName":  "Gray Sampleton",
+        "debtAmount":  "4750",
+        "statusCode":  "ASGN",
+        "agentCode":  "AG-07",
+        "lastModified":  "2025-07-07T09:30:00Z"
+    },
+    {
+        "caseNumber":  "LGX-10008",
+        "clientName":  "Harper Mockford",
+        "debtAmount":  "5125",
+        "statusCode":  "CLSD",
+        "agentCode":  "AG-08",
+        "lastModified":  "2025-08-08T09:30:00Z"
+    },
+    {
+        "caseNumber":  "LGX-10009",
+        "clientName":  "Indigo Fakeman",
+        "debtAmount":  "5500",
+        "statusCode":  "OPEN",
+        "agentCode":  "AG-01",
+        "lastModified":  "2025-09-09T09:30:00Z"
+    },
+    {
+        "caseNumber":  "LGX-10010",
+        "clientName":  "Avery Demoson",
+        "debtAmount":  "5875",
+        "statusCode":  "PEND",
+        "agentCode":  "AG-02",
+        "lastModified":  "2025-10-10T09:30:00Z"
+    },
+    {
+        "caseNumber":  "LGX-10011",
+        "clientName":  "Blair Testwell",
+        "debtAmount":  "6250",
+        "statusCode":  "ASGN",
+        "agentCode":  "AG-03",
+        "lastModified":  "2025-11-11T09:30:00Z"
+    },
+    {
+        "caseNumber":  "LGX-10012",
+        "clientName":  "Casey Sampleton",
+        "debtAmount":  "6625",
+        "statusCode":  "CLSD",
+        "agentCode":  "AG-04",
+        "lastModified":  "2025-12-12T09:30:00Z"
+    },
+    {
+        "caseNumber":  "LGX-10013",
+        "clientName":  "Devon Mockford",
+        "debtAmount":  "7000",
+        "statusCode":  "OPEN",
+        "agentCode":  "AG-05",
+        "lastModified":  "2025-01-13T09:30:00Z"
+    },
+    {
+        "caseNumber":  "LGX-10014",
+        "clientName":  "Emery Fakeman",
+        "debtAmount":  "7375",
+        "statusCode":  "PEND",
+        "agentCode":  "AG-06",
+        "lastModified":  "2025-02-14T09:30:00Z"
+    },
+    {
+        "caseNumber":  "LGX-10015",
+        "clientName":  "Finley Demoson",
+        "debtAmount":  "7750",
+        "statusCode":  "ASGN",
+        "agentCode":  "AG-07",
+        "lastModified":  "2025-03-15T09:30:00Z"
+    },
+    {
+        "caseNumber":  "LGX-10016",
+        "clientName":  "Gray Testwell",
+        "debtAmount":  "8125",
+        "statusCode":  "CLSD",
+        "agentCode":  "AG-08",
+        "lastModified":  "2025-04-16T09:30:00Z"
+    },
+    {
+        "caseNumber":  "LGX-10017",
+        "clientName":  "Harper Sampleton",
+        "debtAmount":  "8500",
+        "statusCode":  "OPEN",
+        "agentCode":  "AG-01",
+        "lastModified":  "2025-05-17T09:30:00Z"
+    },
+    {
+        "caseNumber":  "LGX-10018",
+        "clientName":  "Indigo Mockford",
+        "debtAmount":  "8875",
+        "statusCode":  "PEND",
+        "agentCode":  "AG-02",
+        "lastModified":  "2025-06-18T09:30:00Z"
+    },
+    {
+        "caseNumber":  "LGX-10019",
+        "clientName":  "Avery Fakeman",
+        "debtAmount":  "9250",
+        "statusCode":  "ASGN",
+        "agentCode":  "AG-03",
+        "lastModified":  "2025-07-19T09:30:00Z"
+    },
+    {
+        "caseNumber":  "LGX-10020",
+        "clientName":  "Blair Demoson",
+        "debtAmount":  "9625",
+        "statusCode":  "CLSD",
+        "agentCode":  "AG-04",
+        "lastModified":  "2025-08-20T09:30:00Z"
+    },
+    {
+        "caseNumber":  "LGX-10021",
+        "clientName":  "Casey Testwell",
+        "debtAmount":  "10000",
+        "statusCode":  "OPEN",
+        "agentCode":  "AG-05",
+        "lastModified":  "2025-09-21T09:30:00Z"
+    },
+    {
+        "caseNumber":  "LGX-10022",
+        "clientName":  "Devon Sampleton",
+        "debtAmount":  "10375",
+        "statusCode":  "PEND",
+        "agentCode":  "AG-06",
+        "lastModified":  "2025-10-22T09:30:00Z"
+    },
+    {
+        "caseNumber":  "LGX-10023",
+        "clientName":  "Emery Mockford",
+        "debtAmount":  "10750",
+        "statusCode":  "ASGN",
+        "agentCode":  "AG-07",
+        "lastModified":  "2025-11-23T09:30:00Z"
+    },
+    {
+        "caseNumber":  "LGX-10024",
+        "clientName":  "Finley Fakeman",
+        "debtAmount":  "11125",
+        "statusCode":  "CLSD",
+        "agentCode":  "AG-08",
+        "lastModified":  "2025-12-24T09:30:00Z"
+    },
+    {
+        "caseNumber":  "LGX-10025",
+        "clientName":  "Gray Demoson",
+        "debtAmount":  "11500",
+        "statusCode":  "OPEN",
+        "agentCode":  "AG-01",
+        "lastModified":  "2025-01-25T09:30:00Z"
+    },
+    {
+        "caseNumber":  "LGX-10026",
+        "clientName":  "Harper Testwell",
+        "debtAmount":  "11875",
+        "statusCode":  "PEND",
+        "agentCode":  "AG-02",
+        "lastModified":  "2025-02-26T09:30:00Z"
+    },
+    {
+        "caseNumber":  "LGX-10027",
+        "clientName":  "Indigo Sampleton",
+        "debtAmount":  "12250",
+        "statusCode":  "ASGN",
+        "agentCode":  "AG-03",
+        "lastModified":  "2025-03-27T09:30:00Z"
+    },
+    {
+        "caseNumber":  "LGX-10028",
+        "clientName":  "Avery Mockford",
+        "debtAmount":  "12625",
+        "statusCode":  "CLSD",
+        "agentCode":  "AG-04",
+        "lastModified":  "2025-04-01T09:30:00Z"
+    },
+    {
+        "caseNumber":  "LGX-10029",
+        "clientName":  "Blair Fakeman",
+        "debtAmount":  "13000",
+        "statusCode":  "OPEN",
+        "agentCode":  "AG-05",
+        "lastModified":  "2025-05-02T09:30:00Z"
+    },
+    {
+        "caseNumber":  "LGX-10030",
+        "clientName":  "Casey Demoson",
+        "debtAmount":  "13375",
+        "statusCode":  "PEND",
+        "agentCode":  "AG-06",
+        "lastModified":  "2025-06-03T09:30:00Z"
+    },
+    {
+        "caseNumber":  "LGX-10031",
+        "clientName":  "Devon Testwell",
+        "debtAmount":  "13750",
+        "statusCode":  "ASGN",
+        "agentCode":  "AG-07",
+        "lastModified":  "2025-07-04T09:30:00Z"
+    },
+    {
+        "caseNumber":  "LGX-10032",
+        "clientName":  "Emery Sampleton",
+        "debtAmount":  "14125",
+        "statusCode":  "CLSD",
+        "agentCode":  "AG-08",
+        "lastModified":  "2025-08-05T09:30:00Z"
+    },
+    {
+        "caseNumber":  "LGX-10033",
+        "clientName":  "Finley Mockford",
+        "debtAmount":  "14500",
+        "statusCode":  "OPEN",
+        "agentCode":  "AG-01",
+        "lastModified":  "2025-09-06T09:30:00Z"
+    },
+    {
+        "caseNumber":  "LGX-10034",
+        "clientName":  "Gray Fakeman",
+        "debtAmount":  "14875",
+        "statusCode":  "PEND",
+        "agentCode":  "AG-02",
+        "lastModified":  "2025-10-07T09:30:00Z"
+    },
+    {
+        "caseNumber":  "LGX-10035",
+        "clientName":  "Harper Demoson",
+        "debtAmount":  "15250",
+        "statusCode":  "ASGN",
+        "agentCode":  "AG-03",
+        "lastModified":  "2025-11-08T09:30:00Z"
+    },
+    {
+        "caseNumber":  "LGX-10036",
+        "clientName":  "Indigo Testwell",
+        "debtAmount":  "15625",
+        "statusCode":  "CLSD",
+        "agentCode":  "AG-04",
+        "lastModified":  "2025-12-09T09:30:00Z"
+    },
+    {
+        "caseNumber":  "LGX-10037",
+        "clientName":  "Avery Sampleton",
+        "debtAmount":  "16000",
+        "statusCode":  "OPEN",
+        "agentCode":  "AG-05",
+        "lastModified":  "2025-01-10T09:30:00Z"
+    },
+    {
+        "caseNumber":  "LGX-10038",
+        "clientName":  "Blair Mockford",
+        "debtAmount":  "16375",
+        "statusCode":  "PEND",
+        "agentCode":  "AG-06",
+        "lastModified":  "2025-02-11T09:30:00Z"
+    },
+    {
+        "caseNumber":  "LGX-10039",
+        "clientName":  "Casey Fakeman",
+        "debtAmount":  "16750",
+        "statusCode":  "ASGN",
+        "agentCode":  "AG-07",
+        "lastModified":  "2025-03-12T09:30:00Z"
+    },
+    {
+        "caseNumber":  "LGX-10040",
+        "clientName":  "Devon Demoson",
+        "debtAmount":  "17125",
+        "statusCode":  "CLSD",
+        "agentCode":  "AG-08",
+        "lastModified":  "2025-04-13T09:30:00Z"
+    },
+    {
+        "caseNumber":  "LGX-10041",
+        "clientName":  "Emery Testwell",
+        "debtAmount":  "17500",
+        "statusCode":  "OPEN",
+        "agentCode":  "AG-01",
+        "lastModified":  "2025-05-14T09:30:00Z"
+    },
+    {
+        "caseNumber":  "LGX-10042",
+        "clientName":  "Finley Sampleton",
+        "debtAmount":  "17875",
+        "statusCode":  "PEND",
+        "agentCode":  "AG-02",
+        "lastModified":  "2025-06-15T09:30:00Z"
+    },
+    {
+        "caseNumber":  "LGX-10043",
+        "clientName":  "Gray Mockford",
+        "debtAmount":  "18250",
+        "statusCode":  "ASGN",
+        "agentCode":  "AG-03",
+        "lastModified":  "2025-07-16T09:30:00Z"
+    },
+    {
+        "caseNumber":  "LGX-10044",
+        "clientName":  "Harper Fakeman",
+        "debtAmount":  "18625",
+        "statusCode":  "CLSD",
+        "agentCode":  "AG-04",
+        "lastModified":  "2025-08-17T09:30:00Z"
+    },
+    {
+        "caseNumber":  "LGX-10045",
+        "clientName":  "Indigo Demoson",
+        "debtAmount":  "19000",
+        "statusCode":  "OPEN",
+        "agentCode":  "AG-05",
+        "lastModified":  "2025-09-18T09:30:00Z"
+    },
+    {
+        "caseNumber":  " lgx-10046 ",
+        "clientName":  "Jordan Testwell",
+        "debtAmount":  "$12,500.00",
+        "statusCode":  "OPEN",
+        "agentCode":  "AG-07",
+        "lastModified":  "2025-06-15T12:00:00Z"
+    },
+    {
+        "caseNumber":  "10047",
+        "clientName":  "Kai Sampleton",
+        "debtAmount":  "12500",
+        "statusCode":  "PEND",
+        "agentCode":  "AG-02",
+        "lastModified":  "2025-06-15T12:00:00Z"
+    },
+    {
+        "caseNumber":  "LGX-ABC",
+        "clientName":  "Logan Mockford",
+        "debtAmount":  "900",
+        "statusCode":  "OPEN",
+        "agentCode":  "AG-01",
+        "lastModified":  "2025-06-15T12:00:00Z"
+    },
+    {
+        "caseNumber":  "LGX-10048",
+        "clientName":  "   ",
+        "debtAmount":  "4100",
+        "statusCode":  "OPEN",
+        "agentCode":  "AG-01",
+        "lastModified":  "2025-06-15T12:00:00Z"
+    },
+    {
+        "caseNumber":  "LGX-10049",
+        "clientName":  "  mORGAN    fakeMAN ",
+        "debtAmount":  "12,500.5",
+        "statusCode":  "ASGN",
+        "agentCode":  "AG-03",
+        "lastModified":  "2025-06-15T12:00:00Z"
+    },
+    {
+        "caseNumber":  "LGX-10050",
+        "clientName":  "Noel Demoson",
+        "debtAmount":  "abc",
+        "statusCode":  "OPEN",
+        "agentCode":  "AG-03",
+        "lastModified":  "2025-06-15T12:00:00Z"
+    },
+    {
+        "caseNumber":  "LGX-10051",
+        "clientName":  "Oakley Testwell",
+        "debtAmount":  "",
+        "statusCode":  "PEND",
+        "agentCode":  "AG-04",
+        "lastModified":  "2025-06-15T12:00:00Z"
+    },
+    {
+        "caseNumber":  "LGX-10052",
+        "clientName":  "Parker Sampleton",
+        "debtAmount":  "-250",
+        "statusCode":  "OPEN",
+        "agentCode":  "AG-04",
+        "lastModified":  "2025-06-15T12:00:00Z"
+    },
+    {
+        "caseNumber":  "LGX-10053",
+        "clientName":  "Quinn Mockford",
+        "debtAmount":  "$7,800",
+        "statusCode":  "OPEN",
+        "agentCode":  "",
+        "lastModified":  "2025-06-15T12:00:00Z"
+    },
+    {
+        "caseNumber":  "LGX-10054",
+        "clientName":  "Reese Fakeman",
+        "debtAmount":  "3300",
+        "statusCode":  "CLSD",
+        "agentCode":  "AG-05",
+        "lastModified":  "not-a-date"
+    },
+    {
+        "caseNumber":  "LGX-10055",
+        "clientName":  "Sage Demoson",
+        "debtAmount":  "6100",
+        "statusCode":  "XX",
+        "agentCode":  "AG-05",
+        "lastModified":  "2025-06-15T12:00:00Z"
+    },
+    {
+        "caseNumber":  "LGX-10056",
+        "clientName":  "Tatum Testwell",
+        "debtAmount":  "6400",
+        "statusCode":  "HOLD",
+        "agentCode":  "AG-06",
+        "lastModified":  "2025-06-15T12:00:00Z"
+    },
+    {
+        "caseNumber":  "LGX-10001",
+        "clientName":  "Avery Testwell",
+        "debtAmount":  "2600",
+        "statusCode":  "PEND",
+        "agentCode":  "AG-01",
+        "lastModified":  "2025-11-01T08:00:00Z"
+    },
+    {
+        "caseNumber":  "LGX-10002",
+        "clientName":  "Blair Sampleton",
+        "debtAmount":  "2875",
+        "statusCode":  "OPEN",
+        "agentCode":  "AG-02",
+        "lastModified":  "2024-01-10T08:00:00Z"
+    },
+    {
+        "caseNumber":  "lgx-10003",
+        "clientName":  "Casey Mockford",
+        "debtAmount":  "3,250.00",
+        "statusCode":  "CLSD",
+        "agentCode":  "AG-03",
+        "lastModified":  "2025-12-01T08:00:00Z"
+    }
+]

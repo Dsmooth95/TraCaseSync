@@ -1,0 +1,7 @@
+bin/
+obj/
+tracase.db
+reports/
+.vs/
+*.user
+TestResults/
