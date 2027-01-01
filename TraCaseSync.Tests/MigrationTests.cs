@@ -17,9 +17,11 @@ public class MigrationTests : IAsyncLifetime
         _host.Records.AddRange([Case("LGX-1"), Case("LGX-2"), Case("LGX-3", status: "XX")]);
 
         await _host.Migrate();
+        var auditsAfterFirst = (await _host.Store.GetAuditEventsAsync()).Count;
         var second = await _host.Migrate();
 
         Assert.Equal((0, 0, 2, 1), (second.Created, second.Updated, second.Unchanged, second.Failed));
+        Assert.Equal((2, 2), (auditsAfterFirst, (await _host.Store.GetAuditEventsAsync()).Count));
         Assert.Equal(2, (await _host.Target.ListAsync()).Count);
     }
 
