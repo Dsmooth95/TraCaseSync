@@ -15,9 +15,9 @@ This is a practice model and is not production-ready.
 - Concurrent migration runs are not supported.
 
 ## Sync rules
-- The conflict rule compares source timestamps only. An edit made directly in the target does not move SourceLastModifiedUtc, so a later source change overwrites it.
+- The conflict rule can't detect edits made in the new CRM after migration. It compares source timestamps only, so a later source change overwrites them.
 - Change detection uses the stored ContentHash. A direct target edit is not repaired by migration; reconciliation reports it as a mismatch.
-- ContentHash excludes LastModified, so a timestamp-only change leaves the target's SourceLastModifiedUtc as it was.
+- LastModified is excluded from the content hash, so the stored source timestamp can go stale.
 - Deletions in the source are not propagated.
 - Reconciliation reads the source as it is now, not as it was when the batch ran.
 

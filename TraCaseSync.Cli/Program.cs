@@ -55,7 +55,7 @@ if (command == "migrate")
         ["Created", $"{s.Created}"], ["Updated", $"{s.Updated}"], ["Unchanged", $"{s.Unchanged}"],
         ["Skipped", $"{s.Skipped}"], ["Failed", $"{s.Failed}"],
     ]);
-    Console.WriteLine($"Migrated {s.Total} records. Batch {s.BatchId}, correlation {s.CorrelationId}.");
+    Console.WriteLine($"Processed {s.Total} records. Batch {s.BatchId}, correlation {s.CorrelationId}.");
     return 0;
 }
 
