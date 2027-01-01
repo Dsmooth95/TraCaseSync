@@ -28,6 +28,11 @@ Rules for every stage:
 - Use async/await with CancellationToken throughout.
 - After finishing the stage, run dotnet build and dotnet test and show me the results.
 
+# Git workflow
+- Never commit or push directly to main.
+- When asked to push: create a branch from up-to-date main, commit, push it, open a pull request, and give me the link.
+- Never merge a pull request. I review and merge.
+
 # Environment
 - Windows 11 (x64). The primary shell is PowerShell.
 
