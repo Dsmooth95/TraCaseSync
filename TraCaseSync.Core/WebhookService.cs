@@ -1,50 +1,6 @@
-using System.Globalization;
 using System.Security.Cryptography;
-using System.Text;
 
 namespace TraCaseSync.Core;
-
-public sealed class IdempotencyRecord
-{
-    public required string Key { get; set; }
-    public required string BodyHash { get; set; }
-    public int? Status { get; set; }
-    public string? ResponseJson { get; set; }
-    public DateTime CreatedAtUtc { get; set; }
-}
-
-public interface IIdempotencyStore
-{
-    /// <summary>Returns false when the key already exists.</summary>
-    Task<bool> TryReserveAsync(IdempotencyRecord record, CancellationToken ct = default);
-    Task<IdempotencyRecord?> GetAsync(string key, CancellationToken ct = default);
-    Task CompleteAsync(string key, ApiResult result, CancellationToken ct = default);
-    Task ReleaseAsync(string key, CancellationToken ct = default);
-}
-
-public static class WebhookSignature
-{
-    public static readonly TimeSpan Tolerance = TimeSpan.FromMinutes(5);
-
-    public static string Compute(string secret, string timestamp, byte[] body)
-    {
-        byte[] message = [.. Encoding.UTF8.GetBytes(timestamp + "."), .. body];
-        return Convert.ToHexString(HMACSHA256.HashData(Encoding.UTF8.GetBytes(secret), message)).ToLowerInvariant();
-    }
-
-    /// <summary>Timestamp is Unix seconds. Fails closed when the secret is not configured.</summary>
-    public static bool IsValid(string? secret, string? timestamp, string? signature, byte[] body, DateTimeOffset now)
-    {
-        if (string.IsNullOrWhiteSpace(secret) || signature is null
-            || !long.TryParse(timestamp, NumberStyles.None, CultureInfo.InvariantCulture, out var seconds))
-            return false;
-        var age = now.ToUnixTimeSeconds() - seconds;
-        if (Math.Abs((double)age) > Tolerance.TotalSeconds) return false;
-        return CryptographicOperations.FixedTimeEquals(
-            Encoding.UTF8.GetBytes(Compute(secret, timestamp!, body)),
-            Encoding.UTF8.GetBytes(signature.ToLowerInvariant()));
-    }
-}
 
 public sealed class WebhookService(
     ApiSecurityOptions options,
