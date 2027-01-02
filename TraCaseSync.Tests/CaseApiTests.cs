@@ -151,6 +151,8 @@ public class CaseApiTests : IAsyncLifetime
         var auth = ApiClient.As("Manager");
         var started = await Api.SendAsync((f, r) => f.StartMigration(r), "", auth);
         var id = started.Body.GetProperty("batchId").GetString()!;
+        Assert.Equal(202, started.Status);
+        await _host.Queue.DrainAsync(_host);
 
         Assert.Equal(1, (await Api.SendAsync((f, r) => f.GetMigration(r, id), "", auth)).Body.GetProperty("unchanged").GetInt32());
         Assert.True((await Api.SendAsync((f, r) => f.GetReconciliation(r, id), "", auth)).Body.GetProperty("passed").GetBoolean());

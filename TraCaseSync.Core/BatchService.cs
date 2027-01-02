@@ -1,11 +1,14 @@
 namespace TraCaseSync.Core;
 
 public sealed class BatchService(
-    MigrationService migration, ReconciliationService reconciliation, IMigrationStore store, AccessPolicy access)
+    MigrationQueueService migrations, ReconciliationService reconciliation, IMigrationStore store, AccessPolicy access)
 {
     public async Task<ApiResult> StartAsync(string? apiKey, string? role, string correlationId, CancellationToken ct = default) =>
-        access.Check(apiKey, role, correlationId)
-        ?? ApiResult.Ok(await migration.RunAsync(correlationId, ct));
+        access.Check(apiKey, role, correlationId) ?? Accepted(await migrations.QueueAsync(correlationId, ct));
+
+    private static ApiResult Accepted(QueuedMigration queued) => ApiResult.Ok(
+        new { batchId = queued.Batch.BatchId, total = queued.Batch.Total, messages = queued.Messages.Count, queued.Batch.CorrelationId },
+        202);
 
     public async Task<ApiResult> GetAsync(string batchId, string? apiKey, string? role, string correlationId, CancellationToken ct = default) =>
         access.Check(apiKey, role, correlationId) is { } denied ? denied :

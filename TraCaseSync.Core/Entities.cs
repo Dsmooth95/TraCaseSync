@@ -21,6 +21,9 @@ public sealed class ImportBatch
     public required string CorrelationId { get; set; }
     public DateTime StartedUtc { get; set; }
     public DateTime? FinishedUtc { get; set; }
+    public int Total { get; set; }
+    public string SourceHash { get; set; } = "";
+    public DateTime? NotifiedUtc { get; set; }
     public int Created { get; set; }
     public int Updated { get; set; }
     public int Unchanged { get; set; }
@@ -32,6 +35,7 @@ public sealed class ImportRecordResult
 {
     public int Id { get; set; }
     public Guid BatchId { get; set; }
+    public int SourceIndex { get; set; }
     public required string CaseNumber { get; set; }
     public RecordOutcome Outcome { get; set; }
     public string? Reason { get; set; }

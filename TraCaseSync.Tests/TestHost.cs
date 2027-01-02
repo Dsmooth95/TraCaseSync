@@ -16,6 +16,8 @@ public sealed class TestHost : IAsyncLifetime
 
     public bool CutoverComplete { get; init; }
     public string? WebhookSecret { get; init; } = Secret;
+    public string? PreviousWebhookSecret { get; init; }
+    public FakePublisher Queue => Get<FakePublisher>();
     public List<LegacyCase> Records { get; } = [];
     public MockLogicsData Logics => Get<MockLogicsData>();
     public MockLogicsFaultInjector LogicsFaults => Get<MockLogicsFaultInjector>();
@@ -41,8 +43,11 @@ public sealed class TestHost : IAsyncLifetime
             CutoverComplete = CutoverComplete,
             ApiKey = ApiKey,
             WebhookSecret = WebhookSecret,
+            PreviousWebhookSecret = PreviousWebhookSecret,
         });
         services.AddSingleton(source);
+        services.AddSingleton<FakePublisher>();
+        services.AddSingleton<ICaseEventPublisher>(sp => sp.GetRequiredService<FakePublisher>());
         _provider = services.BuildServiceProvider();
 
         await using var db = await Db();

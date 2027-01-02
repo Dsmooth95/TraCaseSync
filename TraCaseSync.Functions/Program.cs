@@ -30,6 +30,8 @@ builder.Services.AddTraCaseSync(new TraCaseSyncOptions(
     CutoverComplete = config.GetValue<bool>("CutoverComplete"),
     ApiKey = config["ApiKey"],
     WebhookSecret = config["WebhookSecret"],
+    PreviousWebhookSecret = config["WebhookSecretPrevious"],
+    QueueConnectionString = config["AzureWebJobsStorage"] is { Length: > 0 } storage ? storage : "UseDevelopmentStorage=true",
 });
 
 var host = builder.Build();

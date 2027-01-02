@@ -55,7 +55,7 @@ public sealed class WebhookService(
     public async Task<ApiResult> HandleAsync(
         byte[] body, string? signature, string? timestamp, string? idempotencyKey, string correlationId, CancellationToken ct = default)
     {
-        if (!WebhookSignature.IsValid(options.WebhookSecret, timestamp, signature, body, clock.GetUtcNow()))
+        if (!IsSigned(body, timestamp, signature))
             return ApiResult.Problem(401, "Invalid webhook signature or timestamp", correlationId);
         if (string.IsNullOrWhiteSpace(idempotencyKey) || idempotencyKey.Length > 200)
             return ApiResult.Problem(400, "Idempotency-Key header is required (up to 200 characters)", correlationId);
@@ -85,6 +85,15 @@ public sealed class WebhookService(
             // A failed attempt frees the key so the sender can retry.
             if (!completed) await idempotency.ReleaseAsync(idempotencyKey, CancellationToken.None);
         }
+    }
+
+    // The previous secret is accepted only during a rotation, and never without a current one.
+    private bool IsSigned(byte[] body, string? timestamp, string? signature)
+    {
+        var now = clock.GetUtcNow();
+        if (string.IsNullOrWhiteSpace(options.WebhookSecret)) return false;
+        return WebhookSignature.IsValid(options.WebhookSecret, timestamp, signature, body, now)
+            || WebhookSignature.IsValid(options.PreviousWebhookSecret, timestamp, signature, body, now);
     }
 
     private async Task<ApiResult> ProcessAsync(byte[] body, string correlationId, CancellationToken ct)

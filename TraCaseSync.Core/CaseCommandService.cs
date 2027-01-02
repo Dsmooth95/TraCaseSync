@@ -4,7 +4,7 @@ using System.Text.Json;
 
 namespace TraCaseSync.Core;
 
-public sealed record ApiSecurityOptions(string? ApiKey, string? WebhookSecret);
+public sealed record ApiSecurityOptions(string? ApiKey, string? WebhookSecret, string? PreviousWebhookSecret = null);
 
 /// <summary>DEMO stand-in for Entra ID: a shared API key plus a role the caller states itself.</summary>
 public sealed class AccessPolicy(ApiSecurityOptions options)
