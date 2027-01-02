@@ -1,12 +1,11 @@
 using System.Net;
-using System.Text.Json;
 using Microsoft.Extensions.Logging;
 
 namespace TraCaseSync.Core;
 
 public sealed class MigrationService(
     ILegacyCaseSource source,
-    IDataverseClient target,
+    CaseSynchronizer synchronizer,
     IMigrationStore store,
     TimeProvider clock,
     ILogger<MigrationService> logger)
@@ -55,25 +54,7 @@ public sealed class MigrationService(
             if (mapped is MapResult.Failure failure) return (RecordOutcome.Failed, string.Join("; ", failure.Reasons));
 
             var dto = ((MapResult.Success)mapped).Case;
-            var existing = await target.GetByAlternateKeyAsync(dto.LogicsCaseId, ct);
-            if (existing is not null)
-            {
-                if (existing.ContentHash == dto.ContentHash) return (RecordOutcome.Unchanged, null);
-                if (existing.SourceLastModifiedUtc > dto.SourceLastModifiedUtc) return (RecordOutcome.Skipped, TargetNewerReason);
-            }
-
-            var outcome = await target.UpsertByAlternateKeyAsync(dto, ct) == UpsertResult.Created
-                ? RecordOutcome.Created
-                : RecordOutcome.Updated;
-            await store.AddAuditAsync(new AuditEvent
-            {
-                CorrelationId = correlationId,
-                Actor = "migration",
-                Action = outcome.ToString(),
-                Metadata = JsonSerializer.Serialize(new { logicsCaseId = dto.LogicsCaseId, batchId = batch.BatchId }),
-                OccurredUtc = Now(),
-            }, ct);
-            return (outcome, null);
+            return await synchronizer.ApplyAsync(dto, "migration", correlationId, batch.BatchId, ct);
         }
         catch (Exception ex) when (!ct.IsCancellationRequested)
         {

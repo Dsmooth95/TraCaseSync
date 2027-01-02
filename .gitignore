@@ -5,3 +5,5 @@ reports/
 .vs/
 *.user
 TestResults/
+local.settings.json
+tracase.db-*

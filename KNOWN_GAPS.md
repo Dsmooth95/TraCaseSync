@@ -6,7 +6,7 @@ This is a practice model and is not production-ready.
 - Dataverse is mocked. No real Dataverse behavior is modeled beyond alternate-key upsert and 429s, plus injected 503s and a few request checks.
 - There is no real Logics export format. The JSON file and its status codes are invented.
 - SQLite stands in for the target and for the migration bookkeeping, in one database file.
-- There is no real authentication or authorization.
+- There is no real authentication or authorization. The API key is shared, and the role header is trusted as sent.
 
 ## Consistency
 - No transactional guarantees across systems. The upsert, audit event and record results are separate writes, so a crash can leave a written case with no audit event or an unfinished batch.
@@ -15,7 +15,7 @@ This is a practice model and is not production-ready.
 - Concurrent migration runs are not supported.
 
 ## Sync rules
-- The conflict rule can't detect edits made in the new CRM after migration. It compares source timestamps only, so a later source change overwrites them.
+- The conflict rule can't detect edits made in the new CRM after migration. It compares source timestamps only, so before cutover a later source change overwrites name and amount edits.
 - Change detection uses the stored ContentHash. A direct target edit is not repaired by migration; reconciliation reports it as a mismatch.
 - LastModified is excluded from the content hash, so the stored source timestamp can go stale.
 - Deletions in the source are not propagated.
@@ -29,3 +29,21 @@ This is a practice model and is not production-ready.
 ## Scale
 - The whole source is read into memory, and records are written one at a time.
 - Reconciliation lists the whole target in one call, with no paging.
+
+## Ownership
+- Status and AssignedAgentId are copied from Logics only when a case is created. Later Logics changes to them are ignored, and no endpoint changes Status.
+- With CutoverComplete true, sync only creates cases, and reconciliation checks presence but no field values.
+- The CLI always runs with CutoverComplete false.
+- The MOCK Logics detail is a fixed file. The webhook does not change it, so before cutover the case view can show an older name or amount than Dataverse holds.
+
+## API
+- The migration endpoints accept any role.
+- Activities record the caller's role, not a user identity. No endpoint lists them.
+- Migrations run inside the HTTP request.
+- No request size limit or rate limit is applied beyond the host defaults.
+- Idempotency keys are never expired. A crash mid-request leaves a key answering 409 until it is removed by hand.
+- The idempotency record, case write and audit event are separate writes.
+- A retried assignment that had already succeeded returns 409.
+- A read running at the same moment as an update can cache the old record for up to 60 seconds.
+- The cache is per process. The CLI and other instances do not evict it.
+- No queue processing yet.

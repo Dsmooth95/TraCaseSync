@@ -13,6 +13,9 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
     public DbSet<FailedRecord> FailedRecords => Set<FailedRecord>();
     public DbSet<AuditEvent> AuditEvents => Set<AuditEvent>();
 
+    public DbSet<Activity> Activities => Set<Activity>();
+    public DbSet<IdempotencyRecord> IdempotencyRecords => Set<IdempotencyRecord>();
+
     protected override void OnModelCreating(ModelBuilder model)
     {
         model.Entity<CrmCase>(e =>
@@ -21,6 +24,8 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
             e.HasAlternateKey(c => c.LogicsCaseId);
             e.Property(c => c.Version).IsConcurrencyToken();
         });
+        model.Entity<Activity>().HasIndex(a => a.CrmRecordId);
+        model.Entity<IdempotencyRecord>().HasKey(r => r.Key);
         model.Entity<ImportBatch>().HasKey(b => b.BatchId);
         model.Entity<ImportRecordResult>().HasIndex(r => r.BatchId);
         model.Entity<FailedRecord>().HasIndex(r => r.BatchId);

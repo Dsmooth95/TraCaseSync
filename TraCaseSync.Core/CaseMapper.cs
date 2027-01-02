@@ -46,8 +46,8 @@ public static partial class CaseMapper
         if (reasons.Count > 0) return new MapResult.Failure(reasons);
 
         var agent = string.IsNullOrWhiteSpace(source.AgentCode) ? null : source.AgentCode.Trim();
-        var hash = ComputeHash(id!, name, amount, status!.Value, agent);
-        return new MapResult.Success(new CrmCaseDto(id!, name, amount, status.Value, agent, modified!.Value, hash));
+        var hash = ComputeHash(id!, name, amount);
+        return new MapResult.Success(new CrmCaseDto(id!, name, amount, status!.Value, agent, modified!.Value, hash));
     }
 
     public static string? NormalizeCaseNumber(string? raw)
@@ -62,10 +62,11 @@ public static partial class CaseMapper
             ? parsed.UtcDateTime
             : null;
 
-    // The timestamp is left out so that a touch without a data change stays Unchanged.
-    private static string ComputeHash(string id, string name, decimal amount, CaseStatus status, string? agent)
+    // Covers only what sync may rewrite. Status and agent belong to Dataverse once a case exists,
+    // and the timestamp is left out so that a touch without a data change stays Unchanged.
+    private static string ComputeHash(string id, string name, decimal amount)
     {
-        string?[] fields = [id, name, amount.ToString("0.############################", CultureInfo.InvariantCulture), status.ToString(), agent];
+        string?[] fields = [id, name, amount.ToString("0.############################", CultureInfo.InvariantCulture)];
         return Convert.ToHexString(SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(fields)));
     }
 }

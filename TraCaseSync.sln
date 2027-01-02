@@ -11,6 +11,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TraCaseSync.Cli", "TraCaseS
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TraCaseSync.Tests", "TraCaseSync.Tests\TraCaseSync.Tests.csproj", "{93F08C2A-7633-4151-90F0-FE14DB4DF976}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TraCaseSync.Functions", "TraCaseSync.Functions\TraCaseSync.Functions.csproj", "{8A9BDAF1-9D79-4E76-B882-90D87D6F385E}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -36,5 +38,9 @@ Global
 		{93F08C2A-7633-4151-90F0-FE14DB4DF976}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{93F08C2A-7633-4151-90F0-FE14DB4DF976}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{93F08C2A-7633-4151-90F0-FE14DB4DF976}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8A9BDAF1-9D79-4E76-B882-90D87D6F385E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8A9BDAF1-9D79-4E76-B882-90D87D6F385E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8A9BDAF1-9D79-4E76-B882-90D87D6F385E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8A9BDAF1-9D79-4E76-B882-90D87D6F385E}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

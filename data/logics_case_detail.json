@@ -1,0 +1,583 @@
+[
+ {
+  "logicsCaseId": "LGX-10001",
+  "clientFullName": "Avery Testwell",
+  "taxDebtAmount": 2600.0,
+  "taxYearsOwed": [
+   2019,
+   2021
+  ],
+  "irsCaseType": "Installment Agreement",
+  "legacyBalance": 2155.33,
+  "lastContactDate": "2025-10-02"
+ },
+ {
+  "logicsCaseId": "LGX-10002",
+  "clientFullName": "Blair Sampleton",
+  "taxDebtAmount": 2875.0,
+  "taxYearsOwed": [
+   2020
+  ],
+  "irsCaseType": "Installment Agreement",
+  "legacyBalance": 3346.16,
+  "lastContactDate": "2025-04-20"
+ },
+ {
+  "logicsCaseId": "LGX-10003",
+  "clientFullName": "Casey Mockford",
+  "taxDebtAmount": 3250.0,
+  "taxYearsOwed": [
+   2018
+  ],
+  "irsCaseType": "Penalty Abatement",
+  "legacyBalance": 3143.62,
+  "lastContactDate": "2025-05-04"
+ },
+ {
+  "logicsCaseId": "LGX-10004",
+  "clientFullName": "Devon Fakeman",
+  "taxDebtAmount": 3625.0,
+  "taxYearsOwed": [
+   2022
+  ],
+  "irsCaseType": "Penalty Abatement",
+  "legacyBalance": 2985.71,
+  "lastContactDate": "2025-10-17"
+ },
+ {
+  "logicsCaseId": "LGX-10005",
+  "clientFullName": "Emery Demoson",
+  "taxDebtAmount": 4000.0,
+  "taxYearsOwed": [
+   2019
+  ],
+  "irsCaseType": "Installment Agreement",
+  "legacyBalance": 4123.36,
+  "lastContactDate": "2025-07-23"
+ },
+ {
+  "logicsCaseId": "LGX-10006",
+  "clientFullName": "Finley Testwell",
+  "taxDebtAmount": 4375.0,
+  "taxYearsOwed": [
+   2019
+  ],
+  "irsCaseType": "Installment Agreement",
+  "legacyBalance": 4474.16,
+  "lastContactDate": "2025-03-10"
+ },
+ {
+  "logicsCaseId": "LGX-10007",
+  "clientFullName": "Gray Sampleton",
+  "taxDebtAmount": 4750.0,
+  "taxYearsOwed": [
+   2019,
+   2021
+  ],
+  "irsCaseType": "Installment Agreement",
+  "legacyBalance": 4884.74,
+  "lastContactDate": "2025-10-14"
+ },
+ {
+  "logicsCaseId": "LGX-10008",
+  "clientFullName": "Harper Mockford",
+  "taxDebtAmount": 5125.0,
+  "taxYearsOwed": [
+   2018,
+   2019,
+   2022
+  ],
+  "irsCaseType": "Offer in Compromise",
+  "legacyBalance": 4863.41,
+  "lastContactDate": "2025-10-08"
+ },
+ {
+  "logicsCaseId": "LGX-10009",
+  "clientFullName": "Indigo Fakeman",
+  "taxDebtAmount": 5500.0,
+  "taxYearsOwed": [
+   2018,
+   2022,
+   2024
+  ],
+  "irsCaseType": "Offer in Compromise",
+  "legacyBalance": 5492.11,
+  "lastContactDate": "2025-09-30"
+ },
+ {
+  "logicsCaseId": "LGX-10010",
+  "clientFullName": "Avery Demoson",
+  "taxDebtAmount": 5875.0,
+  "taxYearsOwed": [
+   2020,
+   2024
+  ],
+  "irsCaseType": "Penalty Abatement",
+  "legacyBalance": 6076.07,
+  "lastContactDate": "2025-08-21"
+ },
+ {
+  "logicsCaseId": "LGX-10011",
+  "clientFullName": "Blair Testwell",
+  "taxDebtAmount": 6250.0,
+  "taxYearsOwed": [
+   2019,
+   2020
+  ],
+  "irsCaseType": "Offer in Compromise",
+  "legacyBalance": 6747.49,
+  "lastContactDate": "2025-05-05"
+ },
+ {
+  "logicsCaseId": "LGX-10012",
+  "clientFullName": "Casey Sampleton",
+  "taxDebtAmount": 6625.0,
+  "taxYearsOwed": [
+   2022
+  ],
+  "irsCaseType": "Currently Not Collectible",
+  "legacyBalance": 6691.77,
+  "lastContactDate": "2025-06-25"
+ },
+ {
+  "logicsCaseId": "LGX-10013",
+  "clientFullName": "Devon Mockford",
+  "taxDebtAmount": 7000.0,
+  "taxYearsOwed": [
+   2020,
+   2021,
+   2022
+  ],
+  "irsCaseType": "Installment Agreement",
+  "legacyBalance": 5930.58,
+  "lastContactDate": "2025-08-03"
+ },
+ {
+  "logicsCaseId": "LGX-10014",
+  "clientFullName": "Emery Fakeman",
+  "taxDebtAmount": 7375.0,
+  "taxYearsOwed": [
+   2024
+  ],
+  "irsCaseType": "Currently Not Collectible",
+  "legacyBalance": 6348.35,
+  "lastContactDate": "2025-09-08"
+ },
+ {
+  "logicsCaseId": "LGX-10015",
+  "clientFullName": "Finley Demoson",
+  "taxDebtAmount": 7750.0,
+  "taxYearsOwed": [
+   2018,
+   2023
+  ],
+  "irsCaseType": "Installment Agreement",
+  "legacyBalance": 8570.17,
+  "lastContactDate": "2025-10-21"
+ },
+ {
+  "logicsCaseId": "LGX-10016",
+  "clientFullName": "Gray Testwell",
+  "taxDebtAmount": 8125.0,
+  "taxYearsOwed": [
+   2020,
+   2023
+  ],
+  "irsCaseType": "Currently Not Collectible",
+  "legacyBalance": 8431.7,
+  "lastContactDate": "2025-10-24"
+ },
+ {
+  "logicsCaseId": "LGX-10017",
+  "clientFullName": "Harper Sampleton",
+  "taxDebtAmount": 8500.0,
+  "taxYearsOwed": [
+   2018,
+   2024
+  ],
+  "irsCaseType": "Currently Not Collectible",
+  "legacyBalance": 8411.93,
+  "lastContactDate": "2025-12-07"
+ },
+ {
+  "logicsCaseId": "LGX-10018",
+  "clientFullName": "Indigo Mockford",
+  "taxDebtAmount": 8875.0,
+  "taxYearsOwed": [
+   2018
+  ],
+  "irsCaseType": "Currently Not Collectible",
+  "legacyBalance": 9397.31,
+  "lastContactDate": "2025-12-15"
+ },
+ {
+  "logicsCaseId": "LGX-10019",
+  "clientFullName": "Avery Fakeman",
+  "taxDebtAmount": 9250.0,
+  "taxYearsOwed": [
+   2020,
+   2023
+  ],
+  "irsCaseType": "Penalty Abatement",
+  "legacyBalance": 10682.05,
+  "lastContactDate": "2025-06-27"
+ },
+ {
+  "logicsCaseId": "LGX-10020",
+  "clientFullName": "Blair Demoson",
+  "taxDebtAmount": 9625.0,
+  "taxYearsOwed": [
+   2021
+  ],
+  "irsCaseType": "Currently Not Collectible",
+  "legacyBalance": 8346.99,
+  "lastContactDate": "2025-03-01"
+ },
+ {
+  "logicsCaseId": "LGX-10021",
+  "clientFullName": "Casey Testwell",
+  "taxDebtAmount": 10000.0,
+  "taxYearsOwed": [
+   2018,
+   2019
+  ],
+  "irsCaseType": "Currently Not Collectible",
+  "legacyBalance": 8517.36,
+  "lastContactDate": "2025-05-07"
+ },
+ {
+  "logicsCaseId": "LGX-10022",
+  "clientFullName": "Devon Sampleton",
+  "taxDebtAmount": 10375.0,
+  "taxYearsOwed": [
+   2021,
+   2024
+  ],
+  "irsCaseType": "Installment Agreement",
+  "legacyBalance": 8990.42,
+  "lastContactDate": "2025-07-25"
+ },
+ {
+  "logicsCaseId": "LGX-10023",
+  "clientFullName": "Emery Mockford",
+  "taxDebtAmount": 10750.0,
+  "taxYearsOwed": [
+   2019,
+   2020,
+   2021
+  ],
+  "irsCaseType": "Currently Not Collectible",
+  "legacyBalance": 11637.51,
+  "lastContactDate": "2025-07-03"
+ },
+ {
+  "logicsCaseId": "LGX-10024",
+  "clientFullName": "Finley Fakeman",
+  "taxDebtAmount": 11125.0,
+  "taxYearsOwed": [
+   2019,
+   2021,
+   2023
+  ],
+  "irsCaseType": "Installment Agreement",
+  "legacyBalance": 9684.17,
+  "lastContactDate": "2025-04-29"
+ },
+ {
+  "logicsCaseId": "LGX-10025",
+  "clientFullName": "Gray Demoson",
+  "taxDebtAmount": 11500.0,
+  "taxYearsOwed": [
+   2018,
+   2019,
+   2021
+  ],
+  "irsCaseType": "Offer in Compromise",
+  "legacyBalance": 10408.63,
+  "lastContactDate": "2025-01-03"
+ },
+ {
+  "logicsCaseId": "LGX-10026",
+  "clientFullName": "Harper Testwell",
+  "taxDebtAmount": 11875.0,
+  "taxYearsOwed": [
+   2021
+  ],
+  "irsCaseType": "Currently Not Collectible",
+  "legacyBalance": 12396.61,
+  "lastContactDate": "2025-06-13"
+ },
+ {
+  "logicsCaseId": "LGX-10027",
+  "clientFullName": "Indigo Sampleton",
+  "taxDebtAmount": 12250.0,
+  "taxYearsOwed": [
+   2023
+  ],
+  "irsCaseType": "Installment Agreement",
+  "legacyBalance": 12037.55,
+  "lastContactDate": "2025-12-15"
+ },
+ {
+  "logicsCaseId": "LGX-10028",
+  "clientFullName": "Avery Mockford",
+  "taxDebtAmount": 12625.0,
+  "taxYearsOwed": [
+   2021,
+   2023,
+   2024
+  ],
+  "irsCaseType": "Penalty Abatement",
+  "legacyBalance": 10622.86,
+  "lastContactDate": "2025-11-21"
+ },
+ {
+  "logicsCaseId": "LGX-10029",
+  "clientFullName": "Blair Fakeman",
+  "taxDebtAmount": 13000.0,
+  "taxYearsOwed": [
+   2018,
+   2019
+  ],
+  "irsCaseType": "Installment Agreement",
+  "legacyBalance": 15520.27,
+  "lastContactDate": "2025-08-14"
+ },
+ {
+  "logicsCaseId": "LGX-10030",
+  "clientFullName": "Casey Demoson",
+  "taxDebtAmount": 13375.0,
+  "taxYearsOwed": [
+   2018
+  ],
+  "irsCaseType": "Currently Not Collectible",
+  "legacyBalance": 13913.89,
+  "lastContactDate": "2025-02-22"
+ },
+ {
+  "logicsCaseId": "LGX-10031",
+  "clientFullName": "Devon Testwell",
+  "taxDebtAmount": 13750.0,
+  "taxYearsOwed": [
+   2022
+  ],
+  "irsCaseType": "Offer in Compromise",
+  "legacyBalance": 13951.4,
+  "lastContactDate": "2025-07-06"
+ },
+ {
+  "logicsCaseId": "LGX-10032",
+  "clientFullName": "Emery Sampleton",
+  "taxDebtAmount": 14125.0,
+  "taxYearsOwed": [
+   2018,
+   2019,
+   2024
+  ],
+  "irsCaseType": "Penalty Abatement",
+  "legacyBalance": 12139.31,
+  "lastContactDate": "2025-05-10"
+ },
+ {
+  "logicsCaseId": "LGX-10033",
+  "clientFullName": "Finley Mockford",
+  "taxDebtAmount": 14500.0,
+  "taxYearsOwed": [
+   2020,
+   2022
+  ],
+  "irsCaseType": "Penalty Abatement",
+  "legacyBalance": 12312.48,
+  "lastContactDate": "2025-09-07"
+ },
+ {
+  "logicsCaseId": "LGX-10034",
+  "clientFullName": "Gray Fakeman",
+  "taxDebtAmount": 14875.0,
+  "taxYearsOwed": [
+   2021,
+   2024
+  ],
+  "irsCaseType": "Currently Not Collectible",
+  "legacyBalance": 12411.01,
+  "lastContactDate": "2025-02-22"
+ },
+ {
+  "logicsCaseId": "LGX-10035",
+  "clientFullName": "Harper Demoson",
+  "taxDebtAmount": 15250.0,
+  "taxYearsOwed": [
+   2020,
+   2023,
+   2024
+  ],
+  "irsCaseType": "Penalty Abatement",
+  "legacyBalance": 17256.02,
+  "lastContactDate": "2025-03-24"
+ },
+ {
+  "logicsCaseId": "LGX-10036",
+  "clientFullName": "Indigo Testwell",
+  "taxDebtAmount": 15625.0,
+  "taxYearsOwed": [
+   2018,
+   2019,
+   2022
+  ],
+  "irsCaseType": "Currently Not Collectible",
+  "legacyBalance": 13416.27,
+  "lastContactDate": "2025-10-06"
+ },
+ {
+  "logicsCaseId": "LGX-10037",
+  "clientFullName": "Avery Sampleton",
+  "taxDebtAmount": 16000.0,
+  "taxYearsOwed": [
+   2024
+  ],
+  "irsCaseType": "Currently Not Collectible",
+  "legacyBalance": 19062.41,
+  "lastContactDate": "2025-02-16"
+ },
+ {
+  "logicsCaseId": "LGX-10038",
+  "clientFullName": "Blair Mockford",
+  "taxDebtAmount": 16375.0,
+  "taxYearsOwed": [
+   2020,
+   2022,
+   2024
+  ],
+  "irsCaseType": "Currently Not Collectible",
+  "legacyBalance": 19049.09,
+  "lastContactDate": "2025-07-02"
+ },
+ {
+  "logicsCaseId": "LGX-10039",
+  "clientFullName": "Casey Fakeman",
+  "taxDebtAmount": 16750.0,
+  "taxYearsOwed": [
+   2022
+  ],
+  "irsCaseType": "Currently Not Collectible",
+  "legacyBalance": 17664.16,
+  "lastContactDate": "2025-11-10"
+ },
+ {
+  "logicsCaseId": "LGX-10040",
+  "clientFullName": "Devon Demoson",
+  "taxDebtAmount": 17125.0,
+  "taxYearsOwed": [
+   2024
+  ],
+  "irsCaseType": "Offer in Compromise",
+  "legacyBalance": 19305.58,
+  "lastContactDate": "2025-04-27"
+ },
+ {
+  "logicsCaseId": "LGX-10041",
+  "clientFullName": "Emery Testwell",
+  "taxDebtAmount": 17500.0,
+  "taxYearsOwed": [
+   2022
+  ],
+  "irsCaseType": "Penalty Abatement",
+  "legacyBalance": 16488.94,
+  "lastContactDate": "2025-01-15"
+ },
+ {
+  "logicsCaseId": "LGX-10042",
+  "clientFullName": "Finley Sampleton",
+  "taxDebtAmount": 17875.0,
+  "taxYearsOwed": [
+   2024
+  ],
+  "irsCaseType": "Currently Not Collectible",
+  "legacyBalance": 17676.52,
+  "lastContactDate": "2025-04-10"
+ },
+ {
+  "logicsCaseId": "LGX-10043",
+  "clientFullName": "Gray Mockford",
+  "taxDebtAmount": 18250.0,
+  "taxYearsOwed": [
+   2020,
+   2021,
+   2022
+  ],
+  "irsCaseType": "Currently Not Collectible",
+  "legacyBalance": 21571.5,
+  "lastContactDate": "2025-07-06"
+ },
+ {
+  "logicsCaseId": "LGX-10044",
+  "clientFullName": "Harper Fakeman",
+  "taxDebtAmount": 18625.0,
+  "taxYearsOwed": [
+   2019
+  ],
+  "irsCaseType": "Installment Agreement",
+  "legacyBalance": 16590.0,
+  "lastContactDate": "2025-04-11"
+ },
+ {
+  "logicsCaseId": "LGX-10045",
+  "clientFullName": "Indigo Demoson",
+  "taxDebtAmount": 19000.0,
+  "taxYearsOwed": [
+   2019,
+   2021
+  ],
+  "irsCaseType": "Installment Agreement",
+  "legacyBalance": 18844.0,
+  "lastContactDate": "2025-12-01"
+ },
+ {
+  "logicsCaseId": "LGX-10046",
+  "clientFullName": "Jordan Testwell",
+  "taxDebtAmount": 12500.0,
+  "taxYearsOwed": [
+   2023,
+   2024
+  ],
+  "irsCaseType": "Installment Agreement",
+  "legacyBalance": 14173.24,
+  "lastContactDate": "2025-03-03"
+ },
+ {
+  "logicsCaseId": "LGX-10047",
+  "clientFullName": "Kai Sampleton",
+  "taxDebtAmount": 12500.0,
+  "taxYearsOwed": [
+   2023,
+   2024
+  ],
+  "irsCaseType": "Offer in Compromise",
+  "legacyBalance": 12390.16,
+  "lastContactDate": "2025-04-02"
+ },
+ {
+  "logicsCaseId": "LGX-10049",
+  "clientFullName": "mORGAN fakeMAN",
+  "taxDebtAmount": 12500.5,
+  "taxYearsOwed": [
+   2023,
+   2024
+  ],
+  "irsCaseType": "Currently Not Collectible",
+  "legacyBalance": 10434.17,
+  "lastContactDate": "2025-07-22"
+ },
+ {
+  "logicsCaseId": "LGX-10053",
+  "clientFullName": "Quinn Mockford",
+  "taxDebtAmount": 7800.0,
+  "taxYearsOwed": [
+   2021,
+   2023
+  ],
+  "irsCaseType": "Installment Agreement",
+  "legacyBalance": 8501.37,
+  "lastContactDate": "2025-03-29"
+ }
+]

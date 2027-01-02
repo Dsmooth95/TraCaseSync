@@ -42,6 +42,8 @@ public sealed class MockFaultInjector
     }
 }
 
+public sealed record AssignPatch(string AssignedAgentId);
+
 /// <summary>MOCK of a small part of the Dataverse Web API, stored in SQLite. Nothing leaves the process.</summary>
 public sealed partial class MockDataverseHandler(
     IDbContextFactory<AppDbContext> factory, MockFaultInjector faults, TimeProvider clock) : HttpMessageHandler
@@ -49,11 +51,59 @@ public sealed partial class MockDataverseHandler(
     [GeneratedRegex(@"/tra_cases\(tra_logicscaseid='(LGX-[0-9]+)'\)$")]
     private static partial Regex KeyPattern();
 
+    [GeneratedRegex(@"/tra_cases\(([0-9a-fA-F-]{36})\)$")]
+    private static partial Regex IdPattern();
+
+    private async Task<HttpResponseMessage> ByIdAsync(HttpRequestMessage request, Guid id, CancellationToken ct)
+    {
+        await using var db = await factory.CreateDbContextAsync(ct);
+        var row = await db.CrmCases.SingleOrDefaultAsync(c => c.CrmRecordId == id, ct);
+        if (row is null) return new HttpResponseMessage(HttpStatusCode.NotFound);
+        if (request.Method == HttpMethod.Get) return Json(row);
+
+        var patch = await request.Content!.ReadFromJsonAsync<AssignPatch>(ct);
+        if (request.Method != HttpMethod.Patch || string.IsNullOrWhiteSpace(patch?.AssignedAgentId))
+            return new HttpResponseMessage(HttpStatusCode.BadRequest);
+        if (request.Headers.IfMatch.FirstOrDefault()?.Tag != $"\"{row.Version}\"")
+            return new HttpResponseMessage(HttpStatusCode.PreconditionFailed);
+
+        row.AssignedAgentId = patch.AssignedAgentId;
+        row.UpdatedAtUtc = clock.GetUtcNow().UtcDateTime;
+        row.Version++;
+        try
+        {
+            await db.SaveChangesAsync(ct);
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            return new HttpResponseMessage(HttpStatusCode.PreconditionFailed);
+        }
+        faults.CountWrite();
+        return new HttpResponseMessage(HttpStatusCode.NoContent);
+    }
+
+    private async Task<HttpResponseMessage> AddActivityAsync(HttpRequestMessage request, CancellationToken ct)
+    {
+        var activity = await request.Content!.ReadFromJsonAsync<Activity>(ct);
+        if (activity is null) return new HttpResponseMessage(HttpStatusCode.BadRequest);
+        await using var db = await factory.CreateDbContextAsync(ct);
+        // A retried POST with the same ID is not stored twice.
+        if (!await db.Activities.AnyAsync(a => a.Id == activity.Id, ct))
+        {
+            db.Add(activity);
+            await db.SaveChangesAsync(ct);
+            faults.CountWrite();
+        }
+        return new HttpResponseMessage(HttpStatusCode.NoContent);
+    }
+
     protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct)
     {
         if (faults.NextFault() is { } fault) return fault;
 
         var path = Uri.UnescapeDataString(request.RequestUri!.AbsolutePath);
+        if (request.Method == HttpMethod.Post && path.EndsWith("/tra_activities")) return await AddActivityAsync(request, ct);
+        if (IdPattern().Match(path) is { Success: true } byId) return await ByIdAsync(request, Guid.Parse(byId.Groups[1].Value), ct);
         var key = KeyPattern().Match(path);
         await using var db = await factory.CreateDbContextAsync(ct);
 
@@ -81,8 +131,12 @@ public sealed partial class MockDataverseHandler(
         };
         row.ClientFullName = dto.ClientFullName;
         row.TaxDebtAmount = dto.TaxDebtAmount;
-        row.Status = dto.Status;
-        row.AssignedAgentId = dto.AssignedAgentId;
+        // Dataverse owns these, so an upsert sets them on create only.
+        if (created)
+        {
+            row.Status = dto.Status;
+            row.AssignedAgentId = dto.AssignedAgentId;
+        }
         row.SourceLastModifiedUtc = dto.SourceLastModifiedUtc;
         row.ContentHash = dto.ContentHash;
         row.UpdatedAtUtc = now;
