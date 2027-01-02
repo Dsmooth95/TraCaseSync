@@ -18,6 +18,8 @@ public sealed record TraCaseSyncOptions(string DatabasePath, string LegacyDataPa
     public bool CutoverComplete { get; init; }
     public string? ApiKey { get; init; }
     public string? WebhookSecret { get; init; }
+    public string? PreviousWebhookSecret { get; init; }
+    public string QueueConnectionString { get; init; } = "UseDevelopmentStorage=true";
 }
 
 public static class ServiceRegistration
@@ -41,7 +43,12 @@ public static class ServiceRegistration
         services.AddMemoryCache();
         services.AddSingleton<DataverseCaseCache>();
         services.AddSingleton(new SystemOfRecordOptions(options.CutoverComplete));
-        services.AddSingleton(new ApiSecurityOptions(options.ApiKey, options.WebhookSecret));
+        services.AddSingleton(new ApiSecurityOptions(options.ApiKey, options.WebhookSecret, options.PreviousWebhookSecret));
+        services.AddSingleton<ICaseEventPublisher>(new AzureQueueCaseEventPublisher(options.QueueConnectionString));
+        services.AddSingleton<MockNotifier>();
+        services.AddSingleton<INotifier>(sp => new RetryingNotifier(sp.GetRequiredService<MockNotifier>(), options.BaseDelay));
+        services.AddTransient<MigrationQueueService>();
+        services.AddTransient<NotificationService>();
         services.AddSingleton<AccessPolicy>();
         services.AddSingleton<IIdempotencyStore, EfIdempotencyStore>();
         AddLogics(services, options);

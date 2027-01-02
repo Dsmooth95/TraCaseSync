@@ -31,7 +31,15 @@ $env:MOCK_429_RATE = "0.1"; $env:MOCK_503_RATE = "0.05"
 
 ## Run the API
 
-Requires Azure Functions Core Tools v4. Copy `local.settings.example.json` to `local.settings.json` in `TraCaseSync.Functions`, set `WebhookSecret` and `ApiKey` to your own random values, then:
+Requires Azure Functions Core Tools v4 and Azurite (`npm install -g azurite`). Copy `local.settings.example.json` to `local.settings.json` in `TraCaseSync.Functions`, set `WebhookSecret` and `ApiKey` to your own random values, then:
+
+Start Azurite in one terminal. The flag is needed when the Azure SDK is newer than Azurite:
+
+```powershell
+azurite --silent --skipApiVersionCheck --location "$env:LOCALAPPDATA\TraCaseSync\azurite"
+```
+
+Then start the API in another:
 
 ```powershell
 cd TraCaseSync.Functions
@@ -43,7 +51,7 @@ The API keeps its database and reports in `%LOCALAPPDATA%\TraCaseSync`, separate
 | Route (under `/api/v1`) | Headers | Purpose |
 |---|---|---|
 | `POST /webhooks/case-updates` | `X-Webhook-Timestamp`, `X-Webhook-Signature`, `Idempotency-Key` | Sync one case from Logics |
-| `POST /migrations` | `X-Api-Key`, `X-User-Role` | Run a migration, return the batch ID |
+| `POST /migrations` | `X-Api-Key`, `X-User-Role` | Queue a migration, return 202 and the batch ID |
 | `GET /migrations/{batchId}` | `X-Api-Key`, `X-User-Role` | Batch counts |
 | `GET /migrations/{batchId}/reconciliation` | `X-Api-Key`, `X-User-Role` | Reconciliation report |
 | `GET /cases/{idOrLegacyId}` | `X-Api-Key`, `X-User-Role` | Merged case view |
@@ -51,6 +59,14 @@ The API keeps its database and reports in `%LOCALAPPDATA%\TraCaseSync`, separate
 | `POST /cases/{id}/assign` | `X-Api-Key`, `X-User-Role: Manager` | Assign, with `expectedVersion` |
 
 `X-Webhook-Timestamp` is Unix seconds, no more than 5 minutes old. `X-Webhook-Signature` is the hex HMAC-SHA256 of `<timestamp>.<raw body>`.
+
+## Asynchronous processing
+
+`POST /migrations` queues one message per 20 records, holding only the batch ID, record positions and correlation ID. `MigrationWorker` processes each message and skips records that already have a result. A batch with failures publishes a notification, which `NotificationWorker` hands to a MOCK notifier. A message that fails 5 times moves to `migration-batches-poison`.
+
+The queue is behind `ICaseEventPublisher`, implemented with Azure Storage Queues. Swapping to Azure Service Bus is planned and not implemented.
+
+See [RUNBOOK.md](RUNBOOK.md) for operations.
 
 ## System of record
 
@@ -77,6 +93,8 @@ flowchart LR
     dv --> handler[MockDataverseHandler - MOCK Web API] --> db[(SQLite)]
     lg --> logics[MockLogicsHandler - MOCK detail API]
     services --> store[Batches, audit, idempotency keys] --> db
+    services --> queue[[Azure Storage Queues - Azurite]] --> functions
+    functions --> notifier[MockNotifier - MOCK]
     services --> report[(reports/*.json)]
 ```
 

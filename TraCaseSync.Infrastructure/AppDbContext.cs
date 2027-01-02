@@ -27,7 +27,7 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
         model.Entity<Activity>().HasIndex(a => a.CrmRecordId);
         model.Entity<IdempotencyRecord>().HasKey(r => r.Key);
         model.Entity<ImportBatch>().HasKey(b => b.BatchId);
-        model.Entity<ImportRecordResult>().HasIndex(r => r.BatchId);
+        model.Entity<ImportRecordResult>().HasIndex(r => new { r.BatchId, r.SourceIndex }).IsUnique();
         model.Entity<FailedRecord>().HasIndex(r => r.BatchId);
     }
 

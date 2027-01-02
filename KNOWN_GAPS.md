@@ -5,8 +5,8 @@ This is a practice model and is not production-ready.
 ## Mocks
 - Dataverse is mocked. No real Dataverse behavior is modeled beyond alternate-key upsert and 429s, plus injected 503s and a few request checks.
 - There is no real Logics export format. The JSON file and its status codes are invented.
-- SQLite stands in for the target and for the migration bookkeeping, in one database file.
-- There is no real authentication or authorization. The API key is shared, and the role header is trusted as sent.
+- SQLite is not production. It stands in for the target and for the migration bookkeeping, in one database file.
+- Header roles are not real authentication. The API key is shared, and the role header is trusted as sent.
 
 ## Consistency
 - No transactional guarantees across systems. The upsert, audit event and record results are separate writes, so a crash can leave a written case with no audit event or an unfinished batch.
@@ -39,11 +39,18 @@ This is a practice model and is not production-ready.
 ## API
 - The migration endpoints accept any role.
 - Activities record the caller's role, not a user identity. No endpoint lists them.
-- Migrations run inside the HTTP request.
-- No request size limit or rate limit is applied beyond the host defaults.
+- No rate limiting, and no request size limit beyond the host defaults.
 - Idempotency keys are never expired. A crash mid-request leaves a key answering 409 until it is removed by hand.
 - The idempotency record, case write and audit event are separate writes.
 - A retried assignment that had already succeeded returns 409.
 - A read running at the same moment as an update can cache the old record for up to 60 seconds.
-- The cache is per process. The CLI and other instances do not evict it.
-- No queue processing yet.
+- The in-memory cache is per instance. The CLI and other instances do not evict it.
+
+## Queue processing
+- No transactional outbox: a write can succeed while its queue message fails. If publishing stops partway, the batch never finishes.
+- Records that fail because the target is unavailable are recorded as failed. The queue does not retry them.
+- The source must not change between queueing and processing, or the messages are poisoned.
+- A poisoned message leaves its batch unfinished. Nothing alerts on the poison queues.
+- Queue delivery is at least once. A notification can be sent twice, and two workers on the same message at once could write a case twice.
+- The notifier is a MOCK that only logs.
+- The CLI runs migrations inline, with no queue and no notifications.

@@ -19,8 +19,11 @@ public interface IDataverseClient
 public interface IMigrationStore
 {
     Task AddBatchAsync(ImportBatch batch, CancellationToken ct = default);
-    Task CompleteBatchAsync(ImportBatch batch, CancellationToken ct = default);
-    Task AddResultsAsync(IReadOnlyList<ImportRecordResult> results, IReadOnlyList<FailedRecord> failures, CancellationToken ct = default);
+    /// <summary>Recounts a batch from its results and marks it finished once every record has one.</summary>
+    Task<ImportBatch> RefreshBatchAsync(Guid batchId, DateTime now, CancellationToken ct = default);
+    Task MarkNotifiedAsync(Guid batchId, DateTime now, CancellationToken ct = default);
+    /// <summary>Returns false when this record of the batch already has a result.</summary>
+    Task<bool> TryAddResultAsync(ImportRecordResult result, FailedRecord? failure, CancellationToken ct = default);
     Task AddAuditAsync(AuditEvent audit, CancellationToken ct = default);
     Task<ImportBatch?> GetBatchAsync(Guid batchId, CancellationToken ct = default);
     Task<ImportBatch?> GetLatestBatchAsync(CancellationToken ct = default);
