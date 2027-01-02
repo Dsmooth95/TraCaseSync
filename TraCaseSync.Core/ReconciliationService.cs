@@ -19,7 +19,8 @@ public sealed class ReconciliationService(
     ILegacyCaseSource source,
     IDataverseClient target,
     IMigrationStore store,
-    IReconciliationReportWriter writer)
+    IReconciliationReportWriter writer,
+    SystemOfRecordOptions ownership)
 {
     public async Task<ReconciliationReport> RunAsync(Guid batchId, CancellationToken ct = default)
     {
@@ -49,10 +50,13 @@ public sealed class ReconciliationService(
             {
                 if (!same) mismatches.Add(new FieldMismatch(e.LogicsCaseId, field));
             }
-            Check(a.ClientFullName == e.ClientFullName, nameof(CrmCase.ClientFullName));
-            Check(a.TaxDebtAmount == e.TaxDebtAmount, nameof(CrmCase.TaxDebtAmount));
-            Check(a.Status == e.Status, nameof(CrmCase.Status));
-            Check(a.AssignedAgentId == e.AssignedAgentId, nameof(CrmCase.AssignedAgentId));
+            // Fields Dataverse owns are expected to differ from Logics.
+            void CheckIfLogicsOwns(bool same, string field)
+            {
+                if (SystemOfRecordPolicy.OwnerOf(field, ownership.CutoverComplete) == SystemOfRecord.Logics) Check(same, field);
+            }
+            CheckIfLogicsOwns(a.ClientFullName == e.ClientFullName, nameof(CrmCase.ClientFullName));
+            CheckIfLogicsOwns(a.TaxDebtAmount == e.TaxDebtAmount, nameof(CrmCase.TaxDebtAmount));
         }
 
         var reasons = new List<string>();

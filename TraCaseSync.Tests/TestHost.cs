@@ -11,7 +11,14 @@ public sealed class TestHost : IAsyncLifetime
     private readonly string _directory = Directory.CreateTempSubdirectory("tracasesync").FullName;
     private ServiceProvider _provider = null!;
 
+    public const string ApiKey = "test-api-key";
+    public const string Secret = "test-webhook-secret";
+
+    public bool CutoverComplete { get; init; }
+    public string? WebhookSecret { get; init; } = Secret;
     public List<LegacyCase> Records { get; } = [];
+    public MockLogicsData Logics => Get<MockLogicsData>();
+    public MockLogicsFaultInjector LogicsFaults => Get<MockLogicsFaultInjector>();
     public MockFaultInjector Faults => Get<MockFaultInjector>();
     public IDataverseClient Target => Get<IDataverseClient>();
     public IMigrationStore Store => Get<IMigrationStore>();
@@ -29,6 +36,11 @@ public sealed class TestHost : IAsyncLifetime
         services.AddTraCaseSync(new TraCaseSyncOptions(Path.Combine(_directory, "test.db"), "unused", _directory)
         {
             BaseDelay = TimeSpan.FromMilliseconds(5),
+            LogicsDetailPath = "unused",
+            LogicsAttemptTimeout = TimeSpan.FromMilliseconds(200),
+            CutoverComplete = CutoverComplete,
+            ApiKey = ApiKey,
+            WebhookSecret = WebhookSecret,
         });
         services.AddSingleton(source);
         _provider = services.BuildServiceProvider();

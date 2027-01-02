@@ -10,6 +10,10 @@ public interface IDataverseClient
     Task<UpsertResult> UpsertByAlternateKeyAsync(CrmCaseDto dto, CancellationToken ct = default);
     Task<CrmCase?> GetByAlternateKeyAsync(string logicsCaseId, CancellationToken ct = default);
     Task<IReadOnlyList<CrmCase>> ListAsync(CancellationToken ct = default);
+    Task<CrmCase?> GetByIdAsync(Guid crmRecordId, CancellationToken ct = default);
+    /// <summary>Returns false when expectedVersion is stale.</summary>
+    Task<bool> AssignAsync(CrmCase current, string agentId, int expectedVersion, CancellationToken ct = default);
+    Task AddActivityAsync(Activity activity, CancellationToken ct = default);
 }
 
 public interface IMigrationStore

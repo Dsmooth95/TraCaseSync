@@ -85,7 +85,7 @@ public class MigrationTests : IAsyncLifetime
     {
         _host.Records.AddRange([Case("LGX-1"), Case("LGX-2")]);
         await _host.Migrate();
-        _host.Records[1] = Case("LGX-2", status: "CLSD");
+        _host.Records[1] = Case("LGX-2", amount: "200");
 
         var summary = await _host.Migrate();
 
